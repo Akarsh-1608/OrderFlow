@@ -4,6 +4,12 @@ import express from 'express';
 import { getDbStatus } from './config/db.js';
 import { env } from './config/env.js';
 import { globalErrorHandler, notFoundHandler } from './middlewares/errorMiddleware.js';
+import authRoutes from './routes/authRoutes.js';
+import cartRoutes from './routes/cartRoutes.js';
+import inventoryRoutes from './routes/inventoryRoutes.js';
+import orderRoutes from './routes/orderRoutes.js';
+import paymentRoutes from './routes/paymentRoutes.js';
+import productRoutes from './routes/productRoutes.js';
 
 export function createApp() {
   const app = express();
@@ -33,6 +39,13 @@ export function createApp() {
       },
     });
   });
+
+  app.use('/api/v1/auth', authRoutes);
+  app.use('/api/v1/products', productRoutes);
+  app.use('/api/v1/inventory', inventoryRoutes);
+  app.use('/api/v1/cart', cartRoutes);
+  app.use('/api/v1/orders', orderRoutes);
+  app.use('/api/v1/payments', paymentRoutes);
 
   app.use(notFoundHandler);
   app.use(globalErrorHandler);

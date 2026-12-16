@@ -1,9 +1,9 @@
 # OrderFlow — Architecture Map
 
 ## Project Status
-- **Phase:** Phase 5 — Cart, Checkout, Order Lifecycle FSM & Payment Simulation (Backend Complete & Verified)
+- **Phase:** Phase 8 — Capstone Polish, Automated Tests, Seeder & Full GitHub Release (Complete)
 - **Stack:** React.js (JavaScript), Tailwind CSS | Node.js, Express.js | MongoDB, Mongoose
-- **Structure:** Complete `backend/` REST API (`auth`, `products`, `inventory`, `cart`, `orders`, `payments`) ready; `frontend/` pending Phase 6
+- **Structure:** Complete `backend/` (`auth`, `products`, `inventory`, `cart`, `orders`, `payments`, `scripts/seed.js`, `tests/coreInvariants.test.js`), complete `frontend/` React + Tailwind SPA, and root `README.md`
 
 ## Planned Core Boundaries
 - `backend/`: Express REST API (`routes` -> `middlewares` -> `controllers` -> `services` -> `models`), JWT auth, atomic MongoDB inventory updates, simulated payment state machine.
@@ -17,3 +17,6 @@
 - Phase 3 completed: Created the 5 core Mongoose models (`User`, `Product`, `Cart`, `Order`, `InventoryLog`), `constants.js`, and the complete JWT `httpOnly`-cookie + `bcryptjs` authentication/RBAC slice mounted at `/api/v1/auth`. Verified syntax across all backend modules, `401`/`400`/`200` HTTP responses on auth endpoints, `bcryptjs` matching, and `requireRole` `403` enforcement.
 - Phase 4 completed: Built the product catalog CRUD API (`/api/v1/products`) with regex-escaped search, whitelisted sorting, pagination caps, soft deletes, and `optionalAuth` admin filtering alongside the atomic `$inc` inventory engine and audit log endpoints (`/api/v1/inventory`). Verified syntax across all backend JavaScript files, `401` auth guards on protected product/inventory routes, `delta: 0` validation, and rejection of direct `stock` updates on `PATCH /products/:id`.
 - Phase 5 completed: Implemented `cartService.js`, `orderService.js` (multi-item stock reservation with compensating rollback, atomic FSM cancellation/status updates), and `paymentService.js` (idempotent payment simulation with stock release on failure and cart clear on success), mounted at `/api/v1/cart`, `/api/v1/orders`, and `/api/v1/payments`. Verified JavaScript syntax across all backend files, `401` guards on cart/orders/payments routes, and service validation checks.
+- Phase 6 implemented: Pushed Phases 3–5 backend (`064e4db`) to GitHub and scaffolded the JavaScript `frontend/` SPA with Vite, Tailwind CSS, native `fetch` `apiClient.js`, `AuthContext`, `CartContext`, `ProtectedRoute`, Login/Register pages, and debounced Storefront/Product Detail pages. Verified the production `vite build` compiles cleanly across 55 modules with Tailwind CSS bundled.
+- Phase 7 completed: Implemented `orderApi.js`, `paymentApi.js`, `OrderStatusBadge.jsx`, `CartPage.jsx`, `CheckoutPage.jsx` (two-step order reservation + `crypto.randomUUID()` idempotent payment simulator), `OrdersPage.jsx`, and the 3-tab `AdminPage.jsx` console wired in `App.jsx`. Verified the full production `vite build` succeeded across 62 modules in 3.69s with zero errors.
+- Phase 8 completed: Added `backend/src/scripts/seed.js` (`npm run seed`), `backend/tests/coreInvariants.test.js` using Node's native `node:test` runner (`npm test`), and root `README.md` documenting setup and architecture. Verified `node --check` on `seed.js` and `npm test` (`6/6` tests passing, `0` skipped) before committing and pushing the full-stack project to `origin/main`.

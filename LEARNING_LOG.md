@@ -81,5 +81,47 @@
 4. **Idempotent Payment Simulation (`paymentService.js`)** — Preventing duplicate charges via `idempotencyKey`, clearing `Cart` only on `SUCCEEDED`, and releasing reserved stock on `FAILED`.
 5. **Express Route Ordering (`/orders/my` vs `/orders/:id`)** — Registering static route segments before parameterized `:id` routes so `"my"` is never parsed as an `ObjectId`.
 
-### Current Assignment
-- Learner asked to run an end-to-end checkout flow (Cart -> Order -> `PAYMENT_FAILED` stock release -> retry -> `SUCCEEDED` cart clear -> Cancel) and answer 4 Phase 5 interview questions.
+### Current Assignment (Completed)
+- Committed and pushed completed backend (`064e4db`) to `origin/main` and reviewed Phase 5 concepts (compensating stock rollbacks, idempotent payment retries, double-cancel prevention, and Express route order).
+
+---
+
+## Phase 6: React + Tailwind Frontend Foundation, Auth & Storefront
+**Date:** 2026-12-17  
+**Status:** Implemented Vite + React JS + Tailwind `frontend/` foundation, native `fetch` API client, `AuthContext`, `CartContext`, `ProtectedRoute`, Auth pages, and Storefront/Product Detail pages; awaiting learner verification & Phase 6 assignment before Phase 7 (Cart, Checkout, Orders & Admin UI).
+
+### Concepts Covered
+1. **Native `fetch` API Client (`apiClient.js`)** — Sending `credentials: 'include'` for `httpOnly` JWT cookies and normalizing `{ success, data, error }` JSON responses into `ApiError`.
+2. **React Context for Global Session & Cart State (`AuthContext`, `CartContext`)** — Hydrating `/auth/me` on boot, syncing cart state on login/logout, and preventing premature redirects while `loading === true`.
+3. **Debouncing + `AbortController` (`StorefrontPage.jsx`)** — Avoiding wasted network traffic per keystroke and preventing race conditions where older search responses overwrite newer ones.
+4. **Role-Aware Protected Routing (`ProtectedRoute.jsx`)** — Handling loading gates, `state={{ from }}` login redirects, and admin guards in React Router (paired with backend RBAC).
+5. **Formatting Integer Cents at the UI Boundary (`formatters.js`)** — Keeping exact integer arithmetic on the server and formatting currency cleanly via `Intl.NumberFormat`.
+
+### Current Assignment (Completed)
+- Reviewed Phase 6 check-in solutions (session + cart hydration via `/auth/me` + `CartProvider`, debounced search with `AbortController`, `credentials: 'include'` paired with Express `cors({ credentials: true })`, and `state={{ from }}` login redirect).
+
+---
+
+## Phase 7: Cart, Checkout + Simulated Payment, Order History & Admin Console
+**Date:** 2026-12-17  
+**Status:** Implemented complete React + Tailwind customer and admin workflows; awaiting learner end-to-end verification & Phase 7 interview check-in (plus optional GitHub push).
+
+### Concepts Covered
+1. **Cart Quantity Steppers & Server Sync (`CartPage.jsx`)** — Disabling concurrent buttons during mutations, capping `+` at `item.stock`, and trusting server-returned `lineTotalCents` / `subtotalCents`.
+2. **Two-Step Checkout & Client Idempotency (`CheckoutPage.jsx`)** — Creating `PENDING_PAYMENT` order, generating `crypto.randomUUID()` `idempotencyKey`, simulating `SUCCEEDED` vs `FAILED`, and syncing `refreshCart()`.
+3. **Immutable Order History & Safe Cancellation (`OrdersPage.jsx`, `OrderStatusBadge.jsx`)** — Rendering snapshotted item names/prices and gating Cancel buttons strictly to cancellable states.
+4. **Admin Workbench & Finite State Transitions (`AdminPage.jsx`)** — Low-stock `$expr` alerts, converting dollar inputs to integer `priceCents`, audited stock adjustments (`+/-`), soft-archiving, and FSM-driven status transitions.
+
+### Current Assignment (Completed)
+- Reviewed Phase 7 end-to-end architecture solutions (database state trace for `FAILED` vs `SUCCEEDED` payments, MongoDB atomic concurrency enforcement, integer cents + `Math.round`, and server-side RBAC + payment verification).
+
+---
+
+## Phase 8: Capstone Polish — Automated Tests, Seeder, Documentation & GitHub Release
+**Date:** 2026-12-17  
+**Status:** Completed full OrderFlow project; all backend tests (`6/6`) and frontend production build (`62` modules) passing and pushed to GitHub.
+
+### Concepts Covered
+1. **Zero-Dependency Node Test Runner (`node:test` + `node:assert/strict`)** — Testing FSM invariants, RBAC middleware, Mongoose error normalization, inventory/checkout guards, and Express HTTP endpoints using Node's built-in test runner.
+2. **Idempotent Database Seeding (`src/scripts/seed.js`)** — Guarding against running demo seeds in production (`env.isProduction`) and keeping `InventoryLog` reconciled on initial seeded products.
+3. **Production Documentation (`README.md`)** — Documenting system architecture, engineering trade-offs, local setup, and `/api/v1` endpoint contracts for SDE interview portfolios.
